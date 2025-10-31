@@ -1,0 +1,32 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+*.log
+
+# Virtual / Conda envs
+.env
+.venv
+.envrc
+.vscode/
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data (too large for git)
+data/inputs/
+data/outputs/
+data/intermediate/
+data/**/*.tif
+data/**/*.img
+data/**/*.nc
+data/**/*.zip
+data/**/*.parquet
+data/**/*.csv
+data/**/*.gpkg
+
+# Logs / Temporary
+logs/
+tmp/
