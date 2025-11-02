@@ -24,21 +24,35 @@ paths:
     LANID_CDL: data/outputs/LANID_CDL
     huc12_shp: data/inputs/utils/WBD_HUC12_CONUS_pulled10262020/WBD_HUC12_CONUS_pulled10262020.shp
     cdl_crosswalk: data/inputs/CDL_crosswalk.xlsx
+    county_shp: data/inputs/utils/cb_2018_us_county_500k/cb_2018_us_county_500k.shp
   outputs:
     zonal_stats_huc12: data/outputs/zonal_stats_huc12
+    intersection_area_huc12county: data/outputs/intersection_area/intersection_area_huc12_county.csv
+    selected_hucs: data/outputs/selected_hucs.csv
+
 
 # ===================================================
 # Processing Parameters
 # ===================================================
 processing:
   raster_nodata_value: 255
+  crs: 5070
   output_format: "csv"
-  years_available: [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019]
+  years_list: [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019]
   irrigation_types: ["irr", "nir"]
-  crops_to_include:
+  crop_list:
+    - Barley
     - Corn
-    - Soybeans
     - Cotton
-    - Wheat
+    - DurumWheat
+    - Potatoes
     - Rice
+    - Sorghum
+    - Soybeans
+    - SpringWheat
+    - Sugarbeets
+    - Sunflower
+    - Tomatoes
+    - WinterWheat
+  irrigated_fraction_threshold: 0.99
 

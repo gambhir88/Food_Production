@@ -1,16 +1,17 @@
 # ==================================================
-# Makefile for ch3_food Project
+# Makefile for ch3_food Project (All Phony)
 # ==================================================
 
-.PHONY: all preprocess test clean
+.PHONY: all preprocess intersect spatialscope test clean
 
 # --------------------------------------------------
-# Default target
+# Default target: run preprocessing and intersections
 # --------------------------------------------------
-all: preprocess
+all: preprocess intersect
+	@echo "=== All preprocessing steps completed successfully ==="
 
 # --------------------------------------------------
-#1️⃣ Full preprocessing (all years & irrigation types)
+# 1️⃣ Zonal Statistics (HUC12-level crop area extraction)
 # --------------------------------------------------
 preprocess:
 	@echo "=== Running zonal statistics for all years and irrigation types ==="
@@ -22,17 +23,36 @@ preprocess:
 	@echo "=== Zonal statistics completed successfully ==="
 
 # --------------------------------------------------
-# 2️⃣ Test run (quick single year)
+# 2️⃣ Intersection Areas (HUC–County or HUC–Aquifer)
+# --------------------------------------------------
+intersect:
+	@echo "=== Computing intersection areas between HUC12 and County polygons ==="
+	python src/preprocessing/intersection_area.py
+	@echo "=== Intersection area computation complete ==="
+
+# --------------------------------------------------
+# 3️⃣ Define Spatial Scope (Select key HUC12s)
+# --------------------------------------------------
+spatialscope:
+	@echo "=== Identifying HUC12s representing top irrigated area ==="
+	python src/preprocessing/spatial_scope_huc.py
+	@echo "=== Spatial scope selection complete ==="
+
+# --------------------------------------------------
+# 3️⃣ Test Mode (quick single run)
 # --------------------------------------------------
 test:
-	@echo "=== Running TEST MODE (single year & irrigation type) ==="
+	@echo "=== Running TEST MODE (2018, irrigated only) ==="
 	python src/preprocessing/zonal_stats_huc12.py --year 2018 --irrtype irr
+	python src/preprocessing/intersection_area.py
 	@echo "=== Test run complete ==="
 
 # --------------------------------------------------
-# 3️⃣ Clean output folder
+# 4️⃣ Clean Output Folders
 # --------------------------------------------------
 clean:
-	@echo "Cleaning old outputs in data/outputs/zonal_stats_huc12 ..."
+	@echo "Cleaning output directories..."
 	rm -rf data/outputs/zonal_stats_huc12/*
+	rm -rf data/outputs/intersection_area/*
 	@echo "Clean complete."
+
