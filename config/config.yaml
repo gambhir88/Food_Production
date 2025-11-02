@@ -35,6 +35,7 @@ paths:
     selected_hucs: data/outputs/selected_hucs.csv
     fris_filled: data/outputs/FRIS_filled.csv
     grid_depths: data/outputs/gridDepths
+    huc_depths: data/outputs/hucDepths
     
 
 
@@ -45,6 +46,7 @@ processing:
   raster_nodata_value: 255
   crs: 5070
   output_format: "csv"
+  huc_level: huc12   
   years_list: [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019]
   irrigation_types: ["irr", "nir"]
   crop_list:
