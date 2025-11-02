@@ -159,7 +159,7 @@ def main(year, irrtype):
 
     output_dir.mkdir(parents=True, exist_ok=True)
     input_fp = cdl_dir / f"lanid{year}CDL{irrtype}.tif"
-    output_fp = output_dir / f"lanid{year}CDL{irrtype}_huc12.csv"
+    output_fp = output_dir / f"lanid{year}CDL{irrtype}_huc12.zip"
 
     # --- Read raster and shapefile ---
     src = rasterio.open(input_fp)
