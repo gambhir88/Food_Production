@@ -52,6 +52,7 @@ dependencies:
   - nbstripout
   - pytest
   - rich
+  - jupytext
 
   # --- Install extras via pip ---
   - pip:

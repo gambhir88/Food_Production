@@ -1,0 +1,9 @@
+# ======================================================
+# Jupytext configuration for ch3_food
+# ======================================================
+
+# Always pair notebooks (.ipynb) with script versions (.py)
+formats = "ipynb,py:percent"
+
+# Automatically save paired scripts on notebook save
+autosave = true
