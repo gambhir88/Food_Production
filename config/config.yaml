@@ -1,0 +1,44 @@
+# ===================================================
+# ch3_food – Global Configuration File
+# ===================================================
+
+metadata:
+  project_title: "Chapter 3 – Irrigation Water Savings Analysis"
+  author: "Gambhir Lamsal"
+  organization: "Virginia Tech"
+  last_updated: "2025-10-31"
+  description: >
+    Global configuration file defining paths, parameters, and metadata
+    for the ch3_food (Chapter 3) data processing workflow.
+  contact:
+    email: "gambhir.lamsal@vt.edu"
+    github_repo: "https://github.com/GambhirLamsal/ch3_food"
+
+# ===================================================
+# Directory Paths
+# ===================================================
+base_dir: ./ch3_food
+
+paths:
+  inputs:
+    LANID_CDL: data/outputs/LANID_CDL
+    huc12_shp: data/inputs/utils/WBD_HUC12_CONUS_pulled10262020/WBD_HUC12_CONUS_pulled10262020.shp
+    cdl_crosswalk: data/inputs/CDL_crosswalk.xlsx
+  outputs:
+    zonal_stats_huc12: data/outputs/zonal_stats_huc12
+
+# ===================================================
+# Processing Parameters
+# ===================================================
+processing:
+  raster_nodata_value: 255
+  output_format: "csv"
+  years_available: [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019]
+  irrigation_types: ["irr", "nir"]
+  crops_to_include:
+    - Corn
+    - Soybeans
+    - Cotton
+    - Wheat
+    - Rice
+

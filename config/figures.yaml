@@ -1,0 +1,11 @@
+colors:
+  Corn: "#fdae61"
+  Soybeans: "#2c7bb6"
+  Cotton: "#abdda4"
+  Rice: "#d7191c"
+  Wheat: "#f46d43"
+style:
+  font_family: Arial
+  font_size: 11
+  dpi: 300
+  figsize: [7, 5]

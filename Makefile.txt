@@ -1,0 +1,38 @@
+# ==================================================
+# Makefile for ch3_food Project
+# ==================================================
+
+.PHONY: all preprocess test clean
+
+# --------------------------------------------------
+# Default target
+# --------------------------------------------------
+all: preprocess
+
+# --------------------------------------------------
+#1️⃣ Full preprocessing (all years & irrigation types)
+# --------------------------------------------------
+preprocess:
+	@echo "=== Running zonal statistics for all years and irrigation types ==="
+	for year in 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019; do \
+		echo "Processing year $$year ..."; \
+		python src/preprocessing/zonal_stats_huc12.py --year $$year --irrtype irr; \
+		python src/preprocessing/zonal_stats_huc12.py --year $$year --irrtype nir; \
+	done
+	@echo "=== Zonal statistics completed successfully ==="
+
+# --------------------------------------------------
+# 2️⃣ Test run (quick single year)
+# --------------------------------------------------
+test:
+	@echo "=== Running TEST MODE (single year & irrigation type) ==="
+	python src/preprocessing/zonal_stats_huc12.py --year 2018 --irrtype irr
+	@echo "=== Test run complete ==="
+
+# --------------------------------------------------
+# 3️⃣ Clean output folder
+# --------------------------------------------------
+clean:
+	@echo "Cleaning old outputs in data/outputs/zonal_stats_huc12 ..."
+	rm -rf data/outputs/zonal_stats_huc12/*
+	@echo "Clean complete."
