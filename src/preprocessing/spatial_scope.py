@@ -102,7 +102,7 @@ allyears_avg["cum_percent"] = allyears_avg["cum_allcrops_irr"] / total_irrigated
 # Select HUC12s covering top X% irrigated area
 # ================================================================
 allyears_avg["selected"] = allyears_avg["cum_percent"] <= threshold
-selected_hucs = allyears_avg.loc[allyears_avg["selected"], ["huc12"]]
+selected_hucs = allyears_avg.loc[allyears_avg["selected"], ["huc12", "allcrops_irr", "cum_percent"]]
 
 print(f"Selected {len(selected_hucs)} HUC12s covering {threshold*100:.0f}% of total irrigated area.")
 
