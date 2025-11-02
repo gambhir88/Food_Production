@@ -25,10 +25,17 @@ paths:
     huc12_shp: data/inputs/utils/WBD_HUC12_CONUS_pulled10262020/WBD_HUC12_CONUS_pulled10262020.shp
     cdl_crosswalk: data/inputs/CDL_crosswalk.xlsx
     county_shp: data/inputs/utils/cb_2018_us_county_500k/cb_2018_us_county_500k.shp
+    latlong_fp: data/inputs/utils/latlong_id.csv
+    climate_region_fp: data/inputs/utils/Climate_region.xlsx
+    waterUse_yearly: data/inputs/yearly_summary
+    
   outputs:
     zonal_stats_huc12: data/outputs/zonal_stats_huc12
     intersection_area_huc12county: data/outputs/intersection_area/intersection_area_huc12_county.csv
     selected_hucs: data/outputs/selected_hucs.csv
+    fris_filled: data/outputs/FRIS_filled.csv
+    grid_depths: data/outputs/gridDepths
+    
 
 
 # ===================================================
@@ -55,4 +62,49 @@ processing:
     - Tomatoes
     - WinterWheat
   irrigated_fraction_threshold: 0.99
+
+  # -------------------------
+  # Crop name harmonization (FRIS → project standard)
+  # -------------------------
+  fris_cropname_map:
+    Soybeans: Soybean
+    Potatoes: Potato
+    Tomatoes: Tomato
+    Sugarbeets: Sugarbeet
+    Spring_Wheat: SpringWheat
+    Durum_Wheat: DurumWheat
+    Winter_Wheat: WinterWheat
+
+  # -------------------------
+  # FRIS year mapping (modeling year → FRIS year)
+  # -------------------------
+  fris_year_map:
+    2010: 2013
+    2011: 2013
+    2012: 2013
+    2013: 2013
+    2014: 2013
+    2015: 2013
+    2016: 2018
+    2017: 2018
+    2018: 2018
+    2019: 2018
+
+  # -------------------------
+  # Most efficient irrigation system per crop
+  # -------------------------
+  most_efficient:
+    Barley: sprinkler
+    Corn: sprinkler
+    Cotton: sprinkler
+    Potato: sprinkler
+    Rice: flood
+    Sorghum: sprinkler
+    Soybean: sprinkler
+    Sugarbeet: sprinkler
+    Tomato: drip
+    DurumWheat: sprinkler
+    SpringWheat: sprinkler
+    WinterWheat: sprinkler
+    Sunflower: sprinkler
 
