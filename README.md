@@ -29,3 +29,12 @@ ch3_food/
 ¦ +-- run_all.sh
 ¦
 +-- Makefile
+
+
+### 2?? Intersection Area (`src/preprocessing/intersection_area.py`)
+
+Computes spatial intersection areas between HUC12 polygons and county (or aquifer) boundaries.
+
+**Usage:**
+```bash
+python src/preprocessing/intersection_area.py
