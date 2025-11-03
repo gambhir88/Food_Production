@@ -45,8 +45,8 @@ config = load_config()
 # Define paths
 # ================================================================
 huc_fp = Path(config["paths"]["inputs"]["huc12_shp"])
-county_fp = Path(config["paths"]["inputs"]["county_shp"])
-output_fp = Path(config["paths"]["outputs"]["intersection_area_huc12county"])
+pid_fp = Path(config["paths"]["outputs"]["pid_shp"])
+output_fp = Path(config["paths"]["outputs"]["intersection_area_huc12pid"])
 
 epsg = config["processing"]["crs"] if "crs" in config["processing"] else 5070
 
@@ -58,7 +58,7 @@ gdf_a = gpd.read_file(huc_fp)[["huc12", "geometry"]].to_crs(epsg=epsg)
 gdf_a["huc12"] = gdf_a["huc12"].astype(np.int64)
 gdf_a["id_a_area"] = gdf_a.geometry.area
 
-gdf_b = gpd.read_file(county_fp).to_crs(epsg=epsg)
+gdf_b = gpd.read_file(pid_fp).to_crs(epsg=epsg)
 gdf_b["id_b_area"] = gdf_b.geometry.area
 
 print(f"Loaded {len(gdf_a)} HUC12 polygons and {len(gdf_b)} county polygons.")
@@ -78,10 +78,10 @@ for idx_a, geom_a in tqdm(zip(gdf_a.index, gdf_a.geometry), total=len(gdf_a)):
         geom_b = gdf_b.loc[idx_b].geometry
         inter = geom_a.intersection(geom_b)
         if not inter.is_empty:
-            name_b = gdf_b.loc[idx_b].get("GEOID", idx_b)
+            name_b = gdf_b.loc[idx_b].get("gridcode", idx_b)
             results.append((name_a, name_b, inter.area))
 
-df_results = pd.DataFrame(results, columns=["huc12", "id_b", "intersection_area_m2"])
+df_results = pd.DataFrame(results, columns=["huc12", "gridcode", "intersection_area_m2"])
 print(f"Found {len(df_results)} intersections.")
 
 # ================================================================
