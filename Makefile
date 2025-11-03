@@ -2,13 +2,13 @@
 # Makefile for ch3_food Project (All Phony)
 # ==================================================
 
-.PHONY: all preprocess intersect spatialscope test clean
+.PHONY: all preprocess intersect spatialscope watersavings hucdepths figures test clean
 
 # --------------------------------------------------
-# Default target: run preprocessing and intersections
+# Default target: full processing pipeline
 # --------------------------------------------------
-all: preprocess intersect
-	@echo "=== All preprocessing steps completed successfully ==="
+all: preprocess intersect spatialscope watersavings hucdepths
+	@echo "=== All data processing steps completed successfully ==="
 
 # --------------------------------------------------
 # 1️⃣ Zonal Statistics (HUC12-level crop area extraction)
@@ -39,20 +39,50 @@ spatialscope:
 	@echo "=== Spatial scope selection complete ==="
 
 # --------------------------------------------------
-# 3️⃣ Test Mode (quick single run)
+# 4️⃣ Compute Water Savings (grid-level)
+# --------------------------------------------------
+watersavings:
+	@echo "=== Computing baseline and improved irrigation depths for all years ==="
+	python src/postprocessing/water_savings.py
+	@echo "=== Water savings computation complete ==="
+
+# --------------------------------------------------
+# 5️⃣ Aggregate Grid to HUC Depths (analysis-level)
+# --------------------------------------------------
+hucdepths:
+	@echo "=== Aggregating grid-level depths to HUC12 scale ==="
+	python src/analysis/grid_to_huc_depths.py
+	@echo "=== HUC-level aggregation complete ==="
+
+# --------------------------------------------------
+# 6️⃣ Generate Figures (optional notebook execution)
+# --------------------------------------------------
+figures:
+	@echo "=== Generating figures from HUC-level results ==="
+	jupyter nbconvert --to notebook --execute src/figures/fig_grid_to_huc_depths.ipynb --output results_figures.ipynb
+	@echo "=== Figure generation complete ==="
+
+# --------------------------------------------------
+# 7️⃣ Test Mode (quick single-year run)
 # --------------------------------------------------
 test:
 	@echo "=== Running TEST MODE (2018, irrigated only) ==="
 	python src/preprocessing/zonal_stats_huc12.py --year 2018 --irrtype irr
 	python src/preprocessing/intersection_area.py
+	python src/preprocessing/spatial_scope_huc.py
+	python src/postprocessing/water_savings.py --year 2018
+	python src/analysis/grid_to_huc_depths.py
 	@echo "=== Test run complete ==="
 
 # --------------------------------------------------
-# 4️⃣ Clean Output Folders
+# 8️⃣ Clean Output Folders
 # --------------------------------------------------
 clean:
 	@echo "Cleaning output directories..."
 	rm -rf data/outputs/zonal_stats_huc12/*
 	rm -rf data/outputs/intersection_area/*
+	rm -rf data/outputs/spatial_scope/*
+	rm -rf data/outputs/pooled_water/*
+	rm -rf data/outputs/huc_depths/*
+	rm -rf figures/outputs/*
 	@echo "Clean complete."
-
