@@ -30,8 +30,10 @@ paths:
     waterUse_yearly: data/inputs/yearly_summary
     
   outputs:
+    pid_shp: data/outputs/regrid/PID/PID_polygon.shp
     zonal_stats_huc12: data/outputs/zonal_stats_huc12
     intersection_area_huc12county: data/outputs/intersection_area/intersection_area_huc12_county.csv
+    intersection_area_huc12pid: data/outputs/intersection_area/intersection_area_huc12_pid.csv
     selected_hucs: data/outputs/selected_hucs.csv
     fris_filled: data/outputs/FRIS_filled.csv
     grid_depths: data/outputs/gridDepths
