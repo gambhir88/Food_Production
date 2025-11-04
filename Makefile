@@ -38,8 +38,8 @@ spatialscope:
 # --------------------------------------------------
 # 2️⃣ ANALYSIS PHASE
 # --------------------------------------------------
-analysis: watersavings hucdepths figures
-	@echo "=== Analysis phase complete (water savings + HUC aggregation + figures) ==="
+analysis: watersavings hucdepths 
+	@echo "=== Analysis phase complete (water savings + HUC aggregation) ==="
 
 watersavings:
 	@echo "=== Computing baseline and improved irrigation depths for all years ==="
