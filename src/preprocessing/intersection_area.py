@@ -7,19 +7,19 @@ Author: Gambhir Lamsal
 Project: ch3_food (Chapter 3 – Irrigation Water Savings)
 Purpose:
     Compute intersection areas between hydrologic units (HUC12)
-    and another polygon dataset (e.g., counties or aquifers).
+    and another polygon dataset (e.g., counties or aquifers or gridcode).
 
 Usage:
     python src/preprocessing/intersection_area.py
 
 Inputs (from config.yaml):
     - paths.inputs.huc12_shp: HUC12 shapefile
-    - paths.inputs.county_shp: County shapefile (or alternate polygon layer)
+    - paths.outputs.pid_shp: County shapefile (or alternate polygon layer)
     - paths.outputs.intersection_area: Output CSV location
     
 Outputs:
     - CSV file in data/outputs/intersection_area
-      named intersection_area_huc12_county.csv
+      named intersection_area_huc12_pid.csv
 """
 
 import geopandas as gpd
@@ -61,7 +61,7 @@ gdf_a["id_a_area"] = gdf_a.geometry.area
 gdf_b = gpd.read_file(pid_fp).to_crs(epsg=epsg)
 gdf_b["id_b_area"] = gdf_b.geometry.area
 
-print(f"Loaded {len(gdf_a)} HUC12 polygons and {len(gdf_b)} county polygons.")
+print(f"Loaded {len(gdf_a)} HUC12 polygons and {len(gdf_b)} PID polygons.")
 
 # ================================================================
 # Spatial intersection (using spatial index for efficiency)
@@ -81,7 +81,7 @@ for idx_a, geom_a in tqdm(zip(gdf_a.index, gdf_a.geometry), total=len(gdf_a)):
             name_b = gdf_b.loc[idx_b].get("gridcode", idx_b)
             results.append((name_a, name_b, inter.area))
 
-df_results = pd.DataFrame(results, columns=["huc12", "gridcode", "intersection_area_m2"])
+df_results = pd.DataFrame(results, columns=["huc12", "pid", "intersection_area_m2"])
 print(f"Found {len(df_results)} intersections.")
 
 # ================================================================
