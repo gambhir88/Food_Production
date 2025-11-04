@@ -34,7 +34,7 @@ proc = config["processing"]
 
 # Define input/output paths using config values
 wp_irrdepth = Path(paths["outputs"]["grid_depths"])  # grid-level depths
-intersection_area_wp = Path(paths["outputs"]["intersection_area_huc12county"])  # HUC × PID intersection
+intersection_area_wp = Path(paths["outputs"]["intersection_area_huc12pid"])  # HUC × PID intersection
 selected_huc_wp = Path(paths["outputs"]["selected_hucs"])  # selected HUCs
 op_fol_huc_depth = Path(paths["outputs"]["huc_depths"])  # output HUC-level depths
 
@@ -121,9 +121,8 @@ def save_data(df, year_val):
 if __name__ == "__main__":
     intersection_area = read_intersection_area()
     huc = read_selected_hucs(intersection_area)
-    print(len(huc))
 
-    for year_val in year_list[0:1]:
+    for year_val in year_list:
         try:
             print(f"Processing {year_val}...")
             grid = read_grid_data(year_val)
