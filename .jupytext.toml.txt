@@ -7,3 +7,4 @@ formats = "ipynb,py:percent"
 
 # Automatically save paired scripts on notebook save
 autosave = true
+
