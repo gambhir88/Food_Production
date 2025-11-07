@@ -1,15 +1,13 @@
-# ch3_food  
-**Project Title:** XX  
-**Author:** XX  
-**Affiliation:** XX  
-**Date:** XX  
+# Potential for increasing US food production by improving on-farm water management
+**Author:** Gambhir Lamsal
+**Affiliation:** Virginia Tech
+**Date:** 2025
 
 ---
 
 ## 📘 Overview
-This repository contains all scripts, configuration files, and reproducible workflows for the Chapter 3 analysis of XX.  
-The study evaluates irrigation water savings and the potential for agricultural expansion across the conterminous United States (CONUS).  
-All steps—from data preprocessing to final figure generation—are automated through a Makefile and parameterized using a central configuration file (`config/config.yaml`).
+This repository contains all scripts, configuration files, and reproducible workflows for the paper (in review). More details to be added once it is published  
+The study evaluates irrigation water savings and the potential for agricultural expansion across the conterminous United States (CONUS) due to reallocation of the saved water.  
 
 ---
 
