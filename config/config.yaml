@@ -40,8 +40,10 @@ paths:
     grid_depths: data/outputs/gridDepths
     huc_depths: data/outputs/hucDepths
     huc_final_outputs: data/outputs/finalOutputs/hucYearYields.zip
+    hucCropYear_final_outputs: data/outputs/finalOutputs/hucCropYear_yields
   figures:
     figure2_fp: data/outputs/figures/fig2_spatial_savings.jpeg
+    figure3_fp: data/outputs/figures/fig3_sankey
     figure4_fp: data/outputs/figures/fig4_spatial_area_expansion.jpeg
  
 
