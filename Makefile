@@ -81,7 +81,7 @@ fig1:
 # ------------------------------------------------
 fig2:
 	@echo "=== Generating Figure 2 (Water allocation / expansion potential) ==="
-	python src/figures/fig2_expansion_potential.py
+	python src/figures/fig2_spatial_area_expansion.py
 
 # ------------------------------------------------
 # Figure 3: Placeholder for scenario comparison or crop-level summary
