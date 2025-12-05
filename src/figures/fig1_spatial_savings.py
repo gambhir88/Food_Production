@@ -75,6 +75,7 @@ merged = huc12.merge(huc_avg, on = ['huc12'], how = 'right') # merge with HUC12 
 print('Total unique HUC12s: ',len(merged['huc12'].unique()))
 # U.S. state boundaries
 states = gpd.read_file(state_shapefile_fp)
+states = states[~(states['STATEFP'].isin(['02','66','72','78','69','60','15']))]
 states = states.to_crs(src.crs)
 us_national = states.dissolve()
 
