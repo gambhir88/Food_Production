@@ -148,7 +148,7 @@ for i in range(2):
             merged_fil['log10_allocation_m3'] = np.log10(merged_fil['allocation_m3']+1)
             merged_fil.plot(ax = ax, column = 'log10_allocation_m3', legend = True, cmap = 'viridis',
                             legend_kwds = legend_kwds,
-                            vmin = 3, vmax = 8)
+                            vmin = 3, vmax = 8, edgecolor = None)
 
             ax.set_title(title_dict[scenario_val], pad = 0)
             ax.axis('off')
@@ -195,4 +195,6 @@ plt.savefig(save_fig_fp, dpi=900, bbox_inches="tight")
 plt.close(fig)
 
 print("\n=== Figure 1 generated successfully ===")
+
+
 
