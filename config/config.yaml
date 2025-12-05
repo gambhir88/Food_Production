@@ -41,7 +41,9 @@ paths:
     huc_depths: data/outputs/hucDepths
     huc_final_outputs: data/outputs/finalOutputs/hucYearYields.zip
   figures:
-    figure1_fp: data/outputs/figures/fig1_spatial_savings.jpeg 
+    figure1_fp: data/outputs/figures/fig1_spatial_savings.jpeg
+    figure2_fp: data/outputs/figures/fig2_spatial_area_expansion.jpeg
+ 
 
 
 # ===================================================
