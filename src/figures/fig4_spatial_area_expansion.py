@@ -1,16 +1,16 @@
 # -*- coding: utf-8 -*-
 #!/usr/bin/env python3
 """
-Script: fig02_spatial_area_expansion.py
+Script: fig04_spatial_area_expansion.py
 Author: Gambhir Lamsal
 Project: ch3_food
 Purpose:
-    Generate Figure 1 showing:
+    Generate Figure 4 showing:
         (a) Spatial distribution of irrigated area expansion across the CONUS
         (b) Histogram of irrigated area expansion
 
 Usage:
-    python src/figures/fig2_spatial_savings.py
+    python src/figures/fig4_spatial_savings.py
 """
 
 # ================================================================
@@ -51,7 +51,7 @@ final_product_fp = Path(config["paths"]["outputs"]["huc_final_outputs"])      # 
 huc_fp = Path(config["paths"]["inputs"]["huc12_shp"]) # HUC12 boundaries
 cdl_lanid_wp =  Path(config["paths"]["inputs"]["LANID_CDL"])
 state_shapefile_fp = Path(config["paths"]["inputs"]["state_shp"])   # U.S. state boundaries
-save_fig_fp = Path(config["paths"]["figures"]["figure2_fp"])         # output path for final figure
+save_fig_fp = Path(config["paths"]["figures"]["figure4_fp"])         # output path for final figure
 save_fig_fp.parent.mkdir(parents=True, exist_ok=True)
 
 # ================================================================
@@ -158,7 +158,7 @@ print(f"Saving figure to: {save_fig_fp}")
 plt.savefig(save_fig_fp, dpi=900, bbox_inches="tight")
 plt.close(fig)
 
-print("\n=== Figure 2 generated successfully ===")
+print("\n=== Figure 4 generated successfully ===")
 
 
 

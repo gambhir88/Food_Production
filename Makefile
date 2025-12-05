@@ -70,18 +70,18 @@ figures_tables: fig1 fig2 fig3 fig4 table1
 	@echo "=== All figures and tables generated successfully ==="
 
 # ------------------------------------------------
-# Figure 1: Spatial water savings + Lorenz curve
-# ------------------------------------------------
-fig1:
-	@echo "=== Generating Figure 1 (Spatial water savings) ==="
-	python src/figures/fig1_spatial_savings.py
-
-# ------------------------------------------------
-# Figure 2: Placeholder for water allocation or expansion map
+# Figure 2: Spatial water savings + Lorenz curve
 # ------------------------------------------------
 fig2:
-	@echo "=== Generating Figure 2 (Water allocation / expansion potential) ==="
-	python src/figures/fig2_spatial_area_expansion.py
+	@echo "=== Generating Figure 2 (Spatial water savings) ==="
+	python src/figures/fig2_spatial_savings.py
+
+# ------------------------------------------------
+# Figure 4: Total area expansion
+# ------------------------------------------------
+fig4:
+	@echo "=== Generating Figure 4 (total area expansion potential) ==="
+	python src/figures/fig4_spatial_area_expansion.py
 
 # ------------------------------------------------
 # Figure 3: Placeholder for scenario comparison or crop-level summary
