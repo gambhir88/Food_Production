@@ -38,7 +38,7 @@ spatialscope:
 # --------------------------------------------------
 # 2️⃣ ANALYSIS PHASE
 # --------------------------------------------------
-analysis: watersavings hucdepths 
+analysis: watersavings hucdepths streamflowComparison
 	@echo "=== Analysis phase complete (water savings + HUC aggregation) ==="
 
 watersavings:
@@ -55,9 +55,10 @@ hucdepths:
 #  Streamflow comparison
 # ------------------------------------------------
 streamflowComparison:
-	@echo "=== Streamflow comparison with water released ==="
+	@echo "=== Preparing data for streamflow comparison ==="
 	python src/analysis/streamflow_comparison.py
-    @echo "=== streamflow_compare.csv file saved ==="
+	@echo "=== Saved file ==="
+
 # --------------------------------------------------
 # 3️⃣ Test Mode (quick single-year run)
 # --------------------------------------------------
