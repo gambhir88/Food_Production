@@ -18,6 +18,8 @@ import yaml
 import warnings
 import geopandas as gpd
 import rasterio
+import zipfile
+from io import TextIOWrapper
 warnings.filterwarnings("ignore", category=pd.errors.PerformanceWarning)
 
 # -------------------------------------------------
@@ -79,20 +81,48 @@ def extract_huc12_from_filename(path: Path) -> str:
         raise ValueError(f"Invalid HUC12 in filename: {path.name}")
     return huc12
 
-def process_single_huc(file_path: Path) -> dict | None:
-    huc12 = extract_huc12_from_filename(file_path)
+def iter_streamflow_from_zips(streamflow_fp: Path):
+    """
+    Iterate over all zipped streamflow files and yield (huc12, dataframe).
+    """
+    zip_files = sorted(streamflow_fp.glob("*.zip"))
+    print(zip_files)
 
-    df = pd.read_csv(file_path, sep=r"\s+")
-    required_cols = ["date", "NNDAR", "MCDAR", "OKDAR"]
-    for c in required_cols:
-        if c not in df.columns:
-            raise ValueError(f"Missing column {c} in {file_path.name}")
+    if not zip_files:
+        raise RuntimeError(f"No zip files found in {streamflow_fp}")
+
+    for zfp in zip_files:
+        print(f"Reading ZIP: {zfp.name}")
+
+        with zipfile.ZipFile(zfp, "r") as z:
+            for member in z.namelist():
+
+                # only streamflow files
+                if not member.endswith(".txt"):
+                    continue
+
+                try:
+                    huc12 = extract_huc12_from_filename(Path(member))
+
+                    with z.open(member) as f:
+                        df = pd.read_csv(
+                            TextIOWrapper(f),
+                            sep=r"\s+"
+                        )
+
+                    yield huc12, df
+
+                except Exception as e:
+                    print(f"Skipping {member} in {zfp.name}: {e}")
+
+
+def process_single_huc(huc12: str, df: pd.DataFrame) -> dict | None:
 
     df["date"] = pd.to_datetime(df["date"])
     df["year"] = df["date"].dt.year
 
     # Restrict to target period
-    df = df[(df["year"] >= START_YEAR) & (df["year"] <= END_YEAR)]
+    df = df[(df["year"] >= START_YEAR) & (df["year"] <= END_YEAR)].copy()
     if df.empty:
         return None
 
@@ -128,19 +158,23 @@ def process_single_huc(file_path: Path) -> dict | None:
 def process_all_hucs():
     results = []
 
-    for fp in sorted(streamflow_fp.glob("output_*.txt")):
+    for huc12, df in iter_streamflow_from_zips(streamflow_fp):
+
         try:
-            out = process_single_huc(fp)
+            out = process_single_huc(huc12, df)
+
             if out is not None:
                 results.append(out)
+
         except Exception as e:
-            print(f"Error processing {fp.name}: {e}")
+            print(f"Error processing HUC12 {huc12}: {e}")
 
     if not results:
         raise RuntimeError("No valid HUC12s processed.")
 
     streamflow_df = pd.DataFrame(results)
     streamflow_df['huc12'] = streamflow_df['huc12'].astype(np.int64)
+
     return streamflow_df
 
 # ================================================================
