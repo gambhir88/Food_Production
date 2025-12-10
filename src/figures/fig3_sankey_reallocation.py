@@ -17,15 +17,8 @@ Usage:
 # Import libraries
 # ================================================================
 import os
-import gc
 import random
-import warnings
-
-import numpy as np
 import pandas as pd
-import geopandas as gpd
-import rasterio
-import seaborn as sns
 import matplotlib.pyplot as plt
 import plotly.graph_objects as go
 from pathlib import Path
@@ -201,8 +194,8 @@ def create_sankey_diagram(df, filename):
     margin=dict(l=50, r=50, t=50, b=50))
 
     sankey_fig.update_layout(title_text="Crop Water Transfer" + filename, font_size=15)
-    sankey_fig.write_html(os.path.join(save_fig_fp , filename , '.html'))
-    sankey_fig.write_image(os.path.join(save_fig_fp , filename , '.jpeg'), format="jpeg", width=1200, height=800)
+    sankey_fig.write_html(save_fig_fp / (filename + ".html"))
+    sankey_fig.write_image(save_fig_fp / (filename + ".jpeg"), format="jpeg", width=1200, height=800)
     return None
 
 
@@ -215,7 +208,7 @@ def process_all_files():
         df_sum = df_avg.groupby(['crop','scenario']).sum().reset_index()
         #Generrate sankey diagram
         sankey_data = process_data_for_sankey(df_sum)
-        sankey_data.to_csv(os.path.join(save_fig_fp , filename , '.csv'), index = None)
+        sankey_data.to_csv(save_fig_fp/ (filename + ".csv"), index = None)
         sankey_data = simplify_crops(sankey_data)
         create_sankey_diagram(sankey_data, filename)
         
