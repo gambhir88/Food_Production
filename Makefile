@@ -51,6 +51,13 @@ hucdepths:
 	python src/analysis/grid_to_huc_depths.py
 	@echo "=== HUC-level aggregation complete ==="
 
+# ------------------------------------------------
+#  Streamflow comparison
+# ------------------------------------------------
+streamflowComparison:
+	@echo "=== Streamflow comparison with water released ==="
+	python src/analysis/streamflow_comparison.py
+    @echo "=== streamflow_compare.csv file saved ==="
 # --------------------------------------------------
 # 3️⃣ Test Mode (quick single-year run)
 # --------------------------------------------------
@@ -91,12 +98,6 @@ fig4:
 	@echo "=== Generating Figure 4 (total area expansion potential) ==="
 	python src/figures/fig4_spatial_area_expansion.py
 
-# ------------------------------------------------
-# Figure 5: Placeholder for regional or policy implications figure
-# ------------------------------------------------
-fig5:
-	@echo "=== Generating Figure 5 (Test) ==="
-	python src/analysis/streamflow_comparison.py
 
 # ------------------------------------------------
 # Table 1: Placeholder for numerical summary (e.g., total savings by region)
