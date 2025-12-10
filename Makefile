@@ -2,7 +2,7 @@
 # Makefile for ch3_food Project (Modular Phases)
 # ==================================================
 
-.PHONY: all setup analysis preprocess intersect spatialscope watersavings hucdepths test clean figures_tables fig1 fig2 fig3 fig4 table1 
+.PHONY: all setup analysis preprocess intersect spatialscope watersavings hucdepths test clean figures_tables fig1 fig2 fig3 fig4 fig5 table1 
 
 # --------------------------------------------------
 # Default target: run both phases
@@ -66,7 +66,7 @@ test:
 # ------------------------------------------------
 # Main target: generate all figures and tables
 # ------------------------------------------------
-figures_tables: fig1 fig2 fig3 fig4 table1
+figures_tables: fig1 fig2 fig3 fig4 fig5 table1
 	@echo "=== All figures and tables generated successfully ==="
 
 
@@ -92,11 +92,11 @@ fig4:
 	python src/figures/fig4_spatial_area_expansion.py
 
 # ------------------------------------------------
-# Figure 4: Placeholder for regional or policy implications figure
+# Figure 5: Placeholder for regional or policy implications figure
 # ------------------------------------------------
-fig4:
-	@echo "=== Generating Figure 4 (Regional/policy summary) ==="
-	python src/figures/fig4_policy_summary.py
+fig5:
+	@echo "=== Generating Figure 5 (Test) ==="
+	python src/analysis/streamflow_comparison.py
 
 # ------------------------------------------------
 # Table 1: Placeholder for numerical summary (e.g., total savings by region)
