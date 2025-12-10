@@ -29,7 +29,7 @@ paths:
     latlong_fp: data/inputs/utils/latlong_id.csv
     climate_region_fp: data/inputs/utils/Climate_region.xlsx
     waterUse_yearly: data/inputs/yearly_summary
-    streamflow_fp: data/inputs/streamflow/region04
+    streamflow_fp: data/inputs/streamflow/
     
   outputs:
     pid_shp: data/outputs/regrid/PID/PID_polygon.shp
