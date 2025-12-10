@@ -43,8 +43,9 @@ paths:
     hucCropYear_final_outputs: data/outputs/finalOutputs/hucCropYear_yields
   figures:
     figure2_fp: data/outputs/figures/fig2_spatial_savings.jpeg
-    figure3_fp: data/outputs/figures/fig3_sankey
+    figure3_fp: data/outputs/figures/fig3_sankey/
     figure4_fp: data/outputs/figures/fig4_spatial_area_expansion.jpeg
+    figureStreamflow_fp: data/outputs/figures/figXX_streamTest.jpeg
  
 
 
