@@ -43,13 +43,23 @@ analysis: watersavings hucdepths streamflowComparison
 
 watersavings:
 	@echo "=== Computing baseline and improved irrigation depths for all years ==="
-	python src/postprocessing/water_savings.py
+	python src/preprocesing/water_savings.py
 	@echo "=== Water savings computation complete ==="
 
 hucdepths:
 	@echo "=== Aggregating grid-level depths to HUC12 scale ==="
 	python src/analysis/grid_to_huc_depths.py
 	@echo "=== HUC-level aggregation complete ==="
+
+volumetricSavings:
+	@echo "=== Computing volumetric savings and land area ==="
+	python src/analysis/volumetric_water_savings.py
+	@echo "=== Done. Saved files ==="
+
+Reallocation_tier1:
+	@echo "=== Computing tier 1 (same crop) reallocation ==="
+	python src/analysis/Reallocation_1_SameCrop.py
+	@echo "=== Done. Saved files ==="
 
 # ------------------------------------------------
 #  Streamflow comparison
