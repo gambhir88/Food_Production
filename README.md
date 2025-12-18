@@ -43,26 +43,27 @@ ch3_food/
 ├── data/
 │   ├── inputs/                   # raw shapefiles, rasters, reference data
 │   ├── outputs/                  # processed results and derived products
-│   └── logs/                     # optional runtime logs
 │
 ├── src/
 │   ├── preprocessing/            # data preparation scripts
-│   │   ├── zonal_stats_huc12.py
-│   │   ├── intersection_area.py
-│   │   └── spatial_scope_huc.py
+│   │   ├── zonal_stats_huc12.py # compute irrigated and rainfed areas
+│   │   ├── intersection_area.py # intersection between grid and HUC12. This intersection area is used as a conversion factor to change grid depths to HUC dephts
+│   │   └── spatial_scope_huc.py     # study area
+│   │   └── water_savings.py # grid level irrigation depths for various management scenarios
 │   │
-│   ├── postprocessing/           # compute irrigation water savings
-│   │   └── water_savings.py
-│   │
-│   ├── analysis/                 # aggregate grid to HUC-level depths
-│   │   └── grid_to_huc_depths.py
+│   ├── analysis/                 
+│   │   └── grid_to_huc_depths.py # aggregate grid to HUC-level depths
+│   │   └── volumetric_water_savings.py # compute volumetric water savings for each HUC12
+│   │   └── Reallocation_1_SameCrop.py
+│   │   └── Reallocation_2_DifferentCrop.py
+│   │   └── Reallocation_3_LandConversion.py
+│   │   └── build_huc_crop_year_dataset.py # combine all outputs 
+│   │   └── streamflow_comparison.py # compare streamflow and water savings at the outlet of each HUC12
 │   │
 │   └── figures/                  # reproducible figure and table scripts
-│       ├── fig01_spatial_savings.py
-│       ├── fig02_XX.py
-│       ├── fig03_XX.py
-│       ├── fig04_XX.py
-│       └── table01_XX.py
+│       ├── fig2_spatial_savings.py
+│       ├── fig3_sankey_reallocation.py
+│       ├── fig4_spatial_area_expansion.py
 │
 ├── figures/
 │   └── outputs/                  # final publication-quality figures
