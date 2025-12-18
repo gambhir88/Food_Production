@@ -34,6 +34,7 @@ config = load_config()
 years = config["processing"]["years_list"]
 croplist = config["processing"]["crop_list"]
 crop_dict = config["processing"]["fris_cropname_map"]
+
 convertable_lands = {'Barren':'convertible','Fallow':'convertible','Grassland':'convertible',
                  'Pasture ':'convertible','PastureHay':'convertible','Shrubland':'convertible'}
 
