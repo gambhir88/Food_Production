@@ -1,8 +1,0 @@
-efficiency_values:
-  flood: 0.55
-  sprinkler: 0.75
-  drip: 0.90
-most_efficient:
-  Corn: sprinkler
-  Rice: flood
-  Tomato: drip
