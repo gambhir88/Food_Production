@@ -30,6 +30,8 @@ paths:
     climate_region_fp: data/inputs/utils/Climate_region.xlsx
     waterUse_yearly: data/inputs/yearly_summary
     streamflow_fp: data/inputs/streamflow/
+    yields_wp: data/inputs/Yields_huc12.csv
+    revenue_wp: data/inputs/revenue_huc.csv
     
   outputs:
     pid_shp: data/outputs/regrid/PID/PID_polygon.shp
