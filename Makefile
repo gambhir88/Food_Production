@@ -2,7 +2,7 @@
 # Makefile for ch3_food Project (Modular Phases)
 # ==================================================
 
-.PHONY: all setup analysis preprocess intersect spatialscope watersavings hucdepths test clean figures_tables fig1 fig2 fig3 fig4 fig5 table1 
+.PHONY: all setup analysis preprocess intersect spatialscope watersavings hucdepths watersavings hucdepths volumetricSavings Reallocation_tier1 Reallocation_tier2 Reallocation_tier3 Combine_outputs streamflowComparison test clean figures fig2 fig3 fig4 fig5 
 
 # --------------------------------------------------
 # Default target: run both phases
@@ -38,7 +38,7 @@ spatialscope:
 # --------------------------------------------------
 # 2️⃣ ANALYSIS PHASE
 # --------------------------------------------------
-analysis: watersavings hucdepths streamflowComparison
+analysis: watersavings hucdepths volumetricSavings Reallocation_tier1 Reallocation_tier2 Reallocation_tier3 Combine_outputs streamflowComparison
 	@echo "=== Analysis phase complete (water savings + HUC aggregation) ==="
 
 watersavings:
@@ -71,6 +71,11 @@ Reallocation_tier3:
 	python src/analysis/Reallocation_3_LandConversion.py
 	@echo "=== Done. Saved files ==="
 
+Combine_outputs:
+	@echo "=== Combine all outputs into single panel "
+	python src/analysis/build_huc_crop_year_dataset.py
+	@echo "=== Done. Saved files ==="
+
 # ------------------------------------------------
 #  Streamflow comparison
 # ------------------------------------------------
@@ -94,7 +99,7 @@ test:
 # ------------------------------------------------
 # Main target: generate all figures and tables
 # ------------------------------------------------
-figures_tables: fig1 fig2 fig3 fig4 fig5 table1
+figures: fig2 fig3 fig4 fig5
 	@echo "=== All figures and tables generated successfully ==="
 
 
@@ -118,14 +123,6 @@ fig3:
 fig4:
 	@echo "=== Generating Figure 4 (total area expansion potential) ==="
 	python src/figures/fig4_spatial_area_expansion.py
-
-
-# ------------------------------------------------
-# Table 1: Placeholder for numerical summary (e.g., total savings by region)
-# ------------------------------------------------
-table1:
-	@echo "=== Generating Table 1 (Summary of savings and potential expansion) ==="
-	python src/figures/table1_summary.py
 
 # --------------------------------------------------
 # 4️⃣ Clean Output Folders
