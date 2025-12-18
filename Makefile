@@ -61,6 +61,16 @@ Reallocation_tier1:
 	python src/analysis/Reallocation_1_SameCrop.py
 	@echo "=== Done. Saved files ==="
 
+Reallocation_tier2:
+	@echo "=== Computing tier 2 (different crop) reallocation ==="
+	python src/analysis/Reallocation_2_DifferentCrop.py
+	@echo "=== Done. Saved files ==="
+
+Reallocation_tier3:
+	@echo "=== Computing tier 3 (Land conversion) reallocation ==="
+	python src/analysis/Reallocation_3_LandConversion.py
+	@echo "=== Done. Saved files ==="
+
 # ------------------------------------------------
 #  Streamflow comparison
 # ------------------------------------------------
