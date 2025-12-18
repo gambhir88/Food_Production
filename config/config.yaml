@@ -46,6 +46,8 @@ paths:
     water_savings: data/outputs/water_savings.csv
     irrigated_CDL: data/outputs/irrCDL
     Realloc_sameCrop_wp: data/outputs/Reallocation_SameCrop.csv
+    Realloc_differentCrop_fol: data/outputs/Reallocation_DifferentCrop
+    Realloc_landConversion_fol: data/outputs/Reallocation_LandConversion
   figures:
     figure2_fp: data/outputs/figures/fig2_spatial_savings.jpeg
     figure3_fp: data/outputs/figures/fig3_sankey/
@@ -79,15 +81,6 @@ processing:
     - Tomatoes
     - WinterWheat
   irrigated_fraction_threshold: 0.99
-# -------------------------
-  crop_dict_map:
-    Soybean: Soybeans
-    Potato: Potatoes
-    Tomato: Tomatoes
-    Sugarbeet: Sugarbeets
-    Spring_Wheat: SpringWheat
-    Durum_Wheat: DurumWheat
-    Winter_Wheat: WinterWheat
   # -------------------------
   # Crop name harmonization (FRIS → project standard)
   # -------------------------
