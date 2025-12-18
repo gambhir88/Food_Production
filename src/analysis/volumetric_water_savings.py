@@ -30,7 +30,9 @@ config = load_config()
 years = config["processing"]["years_list"]
 croplist = config["processing"]["crop_list"]
 crop_dict = config["processing"]["fris_cropname_map"]
-crop_dict_finallist = config["processing"]["crop_dict_map"]
+
+# change croplist for harmonization 
+croplist = [crop_dict.get(item, item) for item in croplist]
 
 landuse_list = ['Aquaculture','Barley','Barren','Clouds','Corn','Cotton',
                  'Developed','DurumWheat','Fallow','Forest','Grassland',
@@ -94,7 +96,6 @@ def process_area(df_nir, df_irr, year, crop_dict, selected_hucs, croplist):
 
     # Harmonize crop names
     area["crop"] = area["crop"].replace(crop_dict)
-    area["crop"] = area["crop"].replace(crop_dict_finallist)
 
     # Filter selected HUCs
     area = area[area["huc12"].isin(selected_hucs)]
