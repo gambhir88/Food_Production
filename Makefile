@@ -124,6 +124,11 @@ fig4:
 	@echo "=== Generating Figure 4 (total area expansion potential) ==="
 	python src/figures/fig4_spatial_area_expansion.py
 
+fig_SI:
+	@echo "=== Computing necessary data for supplementary figure ==="
+	python src/figures/fig_SI1.py
+	@echo "=== Done ==="
+
 # --------------------------------------------------
 # 4️⃣ Clean Output Folders
 # --------------------------------------------------
