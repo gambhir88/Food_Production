@@ -41,6 +41,7 @@ paths:
     selected_hucs: data/outputs/selected_hucs.csv
     fris_filled: data/outputs/FRIS_filled.csv
     grid_depths: data/outputs/gridDepths
+    grid_depths_SI: data/outputs/gridDepths_SI
     huc_depths: data/outputs/hucDepths
     huc_final_outputs: data/outputs/finalOutputs/hucYearYields.zip
     hucCropYear_final_outputs: data/outputs/finalOutputs/hucCropYear_yields
