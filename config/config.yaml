@@ -36,6 +36,7 @@ paths:
     streamflow_fp: data/inputs/streamflow/
     yields_wp: data/inputs/Yields_huc12.csv
     revenue_wp: data/inputs/revenue_huc.csv
+    gridmet_dir: data/inputs/gridmet   # gridMET daily pr/pet, 2010-2019
     
   outputs:
     pid_shp: data/outputs/regrid/PID/PID_polygon.shp
@@ -55,6 +56,9 @@ paths:
     Realloc_sameCrop_wp: data/outputs/Reallocation_SameCrop.csv
     Realloc_differentCrop_fol: data/outputs/Reallocation_DifferentCrop
     Realloc_landConversion_fol: data/outputs/Reallocation_LandConversion
+  # Revision outputs, relative to outputs_rev2
+  rev2:
+    cell_climate_monthly: water_balance/cell_climate_monthly.parquet
   figures:
     figure2_fp: data/outputs/figures/fig2_spatial_savings.jpeg
     figure3_fp: data/outputs/figures/fig3_sankey/
