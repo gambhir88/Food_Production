@@ -61,6 +61,7 @@ paths:
   rev2:
     cell_climate_monthly: water_balance/cell_climate_monthly.parquet
     grid_depths_monthly: water_balance/grid_depths_monthly   # folder: <Crop>_<Year>.parquet, checks.csv, dropped.csv
+    huc12_depths_irrigated: water_balance/huc12_depths_irrigated   # folder: <Crop>.parquet, checks.csv, no_cell.csv
   figures:
     figure2_fp: data/outputs/figures/fig2_spatial_savings.jpeg
     figure3_fp: data/outputs/figures/fig3_sankey/
