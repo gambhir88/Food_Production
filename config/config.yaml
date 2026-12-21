@@ -37,6 +37,7 @@ paths:
     yields_wp: data/inputs/Yields_huc12.csv
     revenue_wp: data/inputs/revenue_huc.csv
     gridmet_dir: data/inputs/gridmet   # gridMET daily pr/pet, 2010-2019
+    summary_v2_monthly: data/inputs/outputs_summary_v2/monthly   # AquaCrop monthly outputs, folder_<Crop>_<run>.zip
     
   outputs:
     pid_shp: data/outputs/regrid/PID/PID_polygon.shp
@@ -59,6 +60,7 @@ paths:
   # Revision outputs, relative to outputs_rev2
   rev2:
     cell_climate_monthly: water_balance/cell_climate_monthly.parquet
+    grid_depths_monthly: water_balance/grid_depths_monthly   # folder: <Crop>_<Year>.parquet, checks.csv, dropped.csv
   figures:
     figure2_fp: data/outputs/figures/fig2_spatial_savings.jpeg
     figure3_fp: data/outputs/figures/fig3_sankey/
