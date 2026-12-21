@@ -3,21 +3,25 @@
 # ===================================================
 
 metadata:
-  project_title: "Chapter 3 – Irrigation Water Savings Analysis"
+  project_title: "Improved Irrigation Efficiency Creates Competing Opportunities for Food Production and Streamflow Recovery"
   author: "Gambhir Lamsal"
   organization: "Virginia Tech"
-  last_updated: "2025-10-31"
+  last_updated: "2026-12-21"
   description: >
     Global configuration file defining paths, parameters, and metadata
     for the ch3_food (Chapter 3) data processing workflow.
   contact:
     email: "gambhir.lamsal@vt.edu"
-    github_repo: "https://github.com/GambhirLamsal/ch3_food"
+    github_repo: "https://github.com/gambhir88/Food_Production"
 
 # ===================================================
 # Directory Paths
 # ===================================================
-base_dir: ./ch3_food
+# Folder that holds data/ (all paths below are relative to it). Default: the repository root.
+# To use data stored elsewhere, set data_root (and outputs_rev2) in config/local.yaml, which is git-ignored.
+data_root: .
+# Outputs of the revision scripts, kept apart from the submitted results in data/outputs
+outputs_rev2: data/outputs_rev2
 
 paths:
   inputs:

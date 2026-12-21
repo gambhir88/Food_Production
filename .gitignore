@@ -24,3 +24,6 @@ data/**/*.gpkg
 logs/
 tmp/
 .gitignore.txt
+
+# Local settings (paths on this machine)
+config/local.yaml
